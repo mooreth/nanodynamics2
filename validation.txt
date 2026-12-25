@@ -1,0 +1,12 @@
+PASS — all record counts and canonical uniqueness
+PASS — 672 bond energy and analytical/finite-difference force comparisons
+PASS — 8600 angular energy conversion comparisons
+PASS — all 43 mass, radius, charge conversions
+PASS — 6027 switched Buckingham energy comparisons
+PASS — torsion, out-of-plane, Coulomb constants
+Angle flags: {'ok': 1710, 'roundoff_above_180': 8, 'review_above_180': 2}
+Pair classes: {'contains_singlet': 41, 'physical_elements': 820}
+C-C runtime: {'runtime_Ks_eV_per_A2': '27.3265750298041', 'runtime_R0_A': '1.5488', 'runtime_De_eV': '4.72981557662637', 'runtime_beta_per_A': '1.6996', 'runtime_minimize_inflection_A': '1.9621'}
+Scope: converted parameter and analytical energy checks only; no ND1/LAMMPS executable run.
+PASS — all 84 bonds and all 1720 angles match the original ND1 generators after translating Python 2 print syntax to Python 3.
+PASS — deterministic regeneration (all five parameter file SHA-256 hashes unchanged).
