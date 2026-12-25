@@ -1,0 +1,240 @@
+LAMMPS (22 Jul 2025 - Update 4)
+  using 1 OpenMP thread(s) per MPI task
+# Fixed-coordinate force evaluation throughput (no time integration).
+include model.nd2
+units metal
+atom_style full
+boundary f f f
+read_data diamond_nd2.data
+Reading data file ...
+  orthogonal box = (-20.717 -24.165 -18.731) to (26.593 20.212 20.68)
+  1 by 1 by 1 MPI processor grid
+  reading atoms ...
+  494 atoms
+  scanning bonds ...
+  4 = max bonds/atom
+  scanning angles ...
+  6 = max angles/atom
+  scanning dihedrals ...
+  27 = max dihedrals/atom
+  scanning impropers ...
+  4 = max impropers/atom
+  orthogonal box = (-20.717 -24.165 -18.731) to (26.593 20.212 20.68)
+  1 by 1 by 1 MPI processor grid
+  reading bonds ...
+  715 bonds
+  reading angles ...
+  1872 angles
+  reading dihedrals ...
+  4797 dihedrals
+  reading impropers ...
+  1248 impropers
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    0        0        0       
+  special bond factors coul:  0        0        0       
+     4 = max # of 1-2 neighbors
+    12 = max # of 1-3 neighbors
+    48 = max # of 1-4 neighbors
+    41 = max # of special neighbors
+  special bonds CPU = 0.001 seconds
+  read_data CPU = 0.039 seconds
+bond_style table spline 24001
+bond_coeff 1 nd2_bond.table CC
+Reading bond table potential file nd2_bond.table with DATE: 2026-12-25
+bond_coeff 2 nd2_bond.table CH
+Reading bond table potential file nd2_bond.table with DATE: 2026-12-25
+WARNING: 1 of 24001 force values in table are inconsistent with -dE/dr.
+WARNING:  Should only be flagged at inflection points (src/src/MOLECULE/bond_table.cpp:378)
+angle_style harmonic
+angle_coeff 1 3.53675751713653 112.930790568472
+angle_coeff 2 2.50406765507417 111.160514475025
+angle_coeff 3 2.05983020812798 109.500431675926
+dihedral_style zero
+dihedral_coeff *
+improper_style zero
+improper_coeff *
+special_bonds lj/coul 0.0 0.0 1.0
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    0        0        1       
+  special bond factors coul:  0        0        1       
+     4 = max # of 1-2 neighbors
+    12 = max # of 1-3 neighbors
+    41 = max # of special neighbors
+  special bonds CPU = 0.002 seconds
+pair_style table spline 24001
+pair_coeff 1 1 nd2_pair.table CC 6.596
+Reading pair table potential file nd2_pair.table with DATE: 2026-12-25
+WARNING: 2 of 24001 force values in table CC are inconsistent with -dE/dr.
+WARNING:  Should only be flagged at inflection points (src/src/pair_table.cpp:469)
+pair_coeff 1 2 nd2_pair.table CH 5.848
+Reading pair table potential file nd2_pair.table with DATE: 2026-12-25
+WARNING: 2 of 24001 force values in table CH are inconsistent with -dE/dr.
+WARNING:  Should only be flagged at inflection points (src/src/pair_table.cpp:469)
+pair_coeff 2 2 nd2_pair.table HH 5.1
+Reading pair table potential file nd2_pair.table with DATE: 2026-12-25
+WARNING: 2 of 24001 force values in table HH are inconsistent with -dE/dr.
+WARNING:  Should only be flagged at inflection points (src/src/pair_table.cpp:469)
+neighbor 1.0 bin
+neigh_modify every 1 delay 0 check yes
+thermo 1000
+thermo_style custom step pe
+run 100
+WARNING: No fixes with time integration, atoms won't move
+For more information see https://docs.lammps.org/err0028 (src/src/verlet.cpp:60)
+Generated 0 of 1 mixed pair_coeff terms from geometric mixing rule
+Neighbor list info ...
+  update: every = 1 steps, delay = 0 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 7.596
+  ghost atom cutoff = 7.596
+  binsize = 3.798, bins = 13 12 11
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair table, perpetual
+      attributes: half, newton on
+      pair build: half/bin/newton
+      stencil: half/bin/3d
+      bin: standard
+Per MPI rank memory allocation (min/avg/max) = 20.34 | 20.34 | 20.34 Mbytes
+   Step         PotEng    
+         0   39.813314    
+       100   39.813314    
+Loop time of 0.085418 on 1 procs for 100 steps with 494 atoms
+
+Performance: 101.150 ns/day, 0.237 hours/ns, 1170.713 timesteps/s, 578.332 katom-step/s
+100.0% CPU use with 1 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.070562   | 0.070562   | 0.070562   |   0.0 | 82.61
+Bond    | 0.014338   | 0.014338   | 0.014338   |   0.0 | 16.79
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 8.2825e-05 | 8.2825e-05 | 8.2825e-05 |   0.0 |  0.10
+Output  | 5.9588e-05 | 5.9588e-05 | 5.9588e-05 |   0.0 |  0.07
+Modify  | 6.342e-05  | 6.342e-05  | 6.342e-05  |   0.0 |  0.07
+Other   |            | 0.0003129  |            |       |  0.37
+
+Nlocal:            494 ave         494 max         494 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:              0 ave           0 max           0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          31518 ave       31518 max       31518 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 31518
+Ave neighs/atom = 63.801619
+Ave special neighs/atom = 10.473684
+Neighbor list builds = 0
+Dangerous builds = 0
+run 1000
+WARNING: No fixes with time integration, atoms won't move
+For more information see https://docs.lammps.org/err0028 (src/src/verlet.cpp:60)
+Generated 0 of 1 mixed pair_coeff terms from geometric mixing rule
+Per MPI rank memory allocation (min/avg/max) = 20.34 | 20.34 | 20.34 Mbytes
+   Step         PotEng    
+       100   39.813314    
+      1000   39.813314    
+      1100   39.813314    
+Loop time of 1.02058 on 1 procs for 1000 steps with 494 atoms
+
+Performance: 84.658 ns/day, 0.283 hours/ns, 979.836 timesteps/s, 484.039 katom-step/s
+97.9% CPU use with 1 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.8521     | 0.8521     | 0.8521     |   0.0 | 83.49
+Bond    | 0.15976    | 0.15976    | 0.15976    |   0.0 | 15.65
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.00034839 | 0.00034839 | 0.00034839 |   0.0 |  0.03
+Output  | 0.00024718 | 0.00024718 | 0.00024718 |   0.0 |  0.02
+Modify  | 0.0013429  | 0.0013429  | 0.0013429  |   0.0 |  0.13
+Other   |            | 0.006785   |            |       |  0.66
+
+Nlocal:            494 ave         494 max         494 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:              0 ave           0 max           0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          31518 ave       31518 max       31518 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 31518
+Ave neighs/atom = 63.801619
+Ave special neighs/atom = 10.473684
+Neighbor list builds = 0
+Dangerous builds = 0
+run 1000
+WARNING: No fixes with time integration, atoms won't move
+For more information see https://docs.lammps.org/err0028 (src/src/verlet.cpp:60)
+Generated 0 of 1 mixed pair_coeff terms from geometric mixing rule
+Per MPI rank memory allocation (min/avg/max) = 20.34 | 20.34 | 20.34 Mbytes
+   Step         PotEng    
+      1100   39.813314    
+      2000   39.813314    
+      2100   39.813314    
+Loop time of 1.06687 on 1 procs for 1000 steps with 494 atoms
+
+Performance: 80.985 ns/day, 0.296 hours/ns, 937.322 timesteps/s, 463.037 katom-step/s
+98.8% CPU use with 1 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.89862    | 0.89862    | 0.89862    |   0.0 | 84.23
+Bond    | 0.16214    | 0.16214    | 0.16214    |   0.0 | 15.20
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.00060647 | 0.00060647 | 0.00060647 |   0.0 |  0.06
+Output  | 0.00010383 | 0.00010383 | 0.00010383 |   0.0 |  0.01
+Modify  | 0.0007162  | 0.0007162  | 0.0007162  |   0.0 |  0.07
+Other   |            | 0.004676   |            |       |  0.44
+
+Nlocal:            494 ave         494 max         494 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:              0 ave           0 max           0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          31518 ave       31518 max       31518 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 31518
+Ave neighs/atom = 63.801619
+Ave special neighs/atom = 10.473684
+Neighbor list builds = 0
+Dangerous builds = 0
+run 1000
+WARNING: No fixes with time integration, atoms won't move
+For more information see https://docs.lammps.org/err0028 (src/src/verlet.cpp:60)
+Generated 0 of 1 mixed pair_coeff terms from geometric mixing rule
+Per MPI rank memory allocation (min/avg/max) = 20.34 | 20.34 | 20.34 Mbytes
+   Step         PotEng    
+      2100   39.813314    
+      3000   39.813314    
+      3100   39.813314    
+Loop time of 0.912893 on 1 procs for 1000 steps with 494 atoms
+
+Performance: 94.644 ns/day, 0.254 hours/ns, 1095.419 timesteps/s, 541.137 katom-step/s
+99.6% CPU use with 1 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.76115    | 0.76115    | 0.76115    |   0.0 | 83.38
+Bond    | 0.14268    | 0.14268    | 0.14268    |   0.0 | 15.63
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.0016095  | 0.0016095  | 0.0016095  |   0.0 |  0.18
+Output  | 0.00011323 | 0.00011323 | 0.00011323 |   0.0 |  0.01
+Modify  | 0.0017397  | 0.0017397  | 0.0017397  |   0.0 |  0.19
+Other   |            | 0.005603   |            |       |  0.61
+
+Nlocal:            494 ave         494 max         494 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:              0 ave           0 max           0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          31518 ave       31518 max       31518 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 31518
+Ave neighs/atom = 63.801619
+Ave special neighs/atom = 10.473684
+Neighbor list builds = 0
+Dangerous builds = 0
+Total wall time: 0:00:03

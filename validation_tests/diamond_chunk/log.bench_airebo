@@ -1,0 +1,178 @@
+LAMMPS (22 Jul 2025 - Update 4)
+  using 1 OpenMP thread(s) per MPI task
+# Fixed-coordinate force evaluation throughput (no time integration).
+include model.airebo
+units metal
+atom_style atomic
+boundary f f f
+read_data diamond_airebo.data
+Reading data file ...
+  orthogonal box = (-20.717 -24.165 -18.731) to (26.593 20.212 20.68)
+  1 by 1 by 1 MPI processor grid
+  reading atoms ...
+  494 atoms
+  read_data CPU = 0.003 seconds
+pair_style airebo 3.0 1 0
+pair_coeff * * ${potential} C H
+pair_coeff * * /home/agent/.local/lib/python3.12/site-packages/lammps/share/lammps/potentials/CH.airebo C H
+Reading airebo potential file /home/agent/.local/lib/python3.12/site-packages/lammps/share/lammps/potentials/CH.airebo with DATE: 2011-10-25
+neighbor 1.0 bin
+neigh_modify every 1 delay 0 check yes
+thermo 1000
+thermo_style custom step pe
+run 100
+WARNING: No fixes with time integration, atoms won't move
+For more information see https://docs.lammps.org/err0028 (src/src/verlet.cpp:60)
+Neighbor list info ...
+  update: every = 1 steps, delay = 0 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 11.2
+  ghost atom cutoff = 11.2
+  binsize = 5.6, bins = 9 8 8
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair airebo, perpetual
+      attributes: full, newton on, ghost
+      pair build: full/bin/ghost
+      stencil: full/ghost/bin/3d
+      bin: standard
+Per MPI rank memory allocation (min/avg/max) = 4.246 | 4.246 | 4.246 Mbytes
+   Step         PotEng    
+         0  -2791.9213    
+       100  -2791.9213    
+Loop time of 1.1959 on 1 procs for 100 steps with 494 atoms
+
+Performance: 7.225 ns/day, 3.322 hours/ns, 83.619 timesteps/s, 41.308 katom-step/s
+98.9% CPU use with 1 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 1.1763     | 1.1763     | 1.1763     |   0.0 | 98.36
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.0036063  | 0.0036063  | 0.0036063  |   0.0 |  0.30
+Output  | 0.0020089  | 0.0020089  | 0.0020089  |   0.0 |  0.17
+Modify  | 0.00055477 | 0.00055477 | 0.00055477 |   0.0 |  0.05
+Other   |            | 0.01342    |            |       |  1.12
+
+Nlocal:            494 ave         494 max         494 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:              0 ave           0 max           0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:              0 ave           0 max           0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+FullNghs:       158502 ave      158502 max      158502 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 158502
+Ave neighs/atom = 320.85425
+Neighbor list builds = 0
+Dangerous builds = 0
+run 1000
+WARNING: No fixes with time integration, atoms won't move
+For more information see https://docs.lammps.org/err0028 (src/src/verlet.cpp:60)
+Per MPI rank memory allocation (min/avg/max) = 4.246 | 4.246 | 4.246 Mbytes
+   Step         PotEng    
+       100  -2791.9213    
+      1000  -2791.9213    
+      1100  -2791.9213    
+Loop time of 8.16539 on 1 procs for 1000 steps with 494 atoms
+
+Performance: 10.581 ns/day, 2.268 hours/ns, 122.468 timesteps/s, 60.499 katom-step/s
+99.0% CPU use with 1 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 8.1197     | 8.1197     | 8.1197     |   0.0 | 99.44
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.0032339  | 0.0032339  | 0.0032339  |   0.0 |  0.04
+Output  | 0.0012287  | 0.0012287  | 0.0012287  |   0.0 |  0.02
+Modify  | 0.0027032  | 0.0027032  | 0.0027032  |   0.0 |  0.03
+Other   |            | 0.03852    |            |       |  0.47
+
+Nlocal:            494 ave         494 max         494 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:              0 ave           0 max           0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:              0 ave           0 max           0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+FullNghs:       158502 ave      158502 max      158502 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 158502
+Ave neighs/atom = 320.85425
+Neighbor list builds = 0
+Dangerous builds = 0
+run 1000
+WARNING: No fixes with time integration, atoms won't move
+For more information see https://docs.lammps.org/err0028 (src/src/verlet.cpp:60)
+Per MPI rank memory allocation (min/avg/max) = 4.246 | 4.246 | 4.246 Mbytes
+   Step         PotEng    
+      1100  -2791.9213    
+      2000  -2791.9213    
+      2100  -2791.9213    
+Loop time of 9.38936 on 1 procs for 1000 steps with 494 atoms
+
+Performance: 9.202 ns/day, 2.608 hours/ns, 106.504 timesteps/s, 52.613 katom-step/s
+99.9% CPU use with 1 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 9.3531     | 9.3531     | 9.3531     |   0.0 | 99.61
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.003652   | 0.003652   | 0.003652   |   0.0 |  0.04
+Output  | 0.00011515 | 0.00011515 | 0.00011515 |   0.0 |  0.00
+Modify  | 0.0020905  | 0.0020905  | 0.0020905  |   0.0 |  0.02
+Other   |            | 0.03042    |            |       |  0.32
+
+Nlocal:            494 ave         494 max         494 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:              0 ave           0 max           0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:              0 ave           0 max           0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+FullNghs:       158502 ave      158502 max      158502 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 158502
+Ave neighs/atom = 320.85425
+Neighbor list builds = 0
+Dangerous builds = 0
+run 1000
+WARNING: No fixes with time integration, atoms won't move
+For more information see https://docs.lammps.org/err0028 (src/src/verlet.cpp:60)
+Per MPI rank memory allocation (min/avg/max) = 4.246 | 4.246 | 4.246 Mbytes
+   Step         PotEng    
+      2100  -2791.9213    
+      3000  -2791.9213    
+      3100  -2791.9213    
+Loop time of 8.30787 on 1 procs for 1000 steps with 494 atoms
+
+Performance: 10.400 ns/day, 2.308 hours/ns, 120.368 timesteps/s, 59.462 katom-step/s
+100.0% CPU use with 1 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 8.2859     | 8.2859     | 8.2859     |   0.0 | 99.74
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.0024302  | 0.0024302  | 0.0024302  |   0.0 |  0.03
+Output  | 0.000714   | 0.000714   | 0.000714   |   0.0 |  0.01
+Modify  | 0.0022243  | 0.0022243  | 0.0022243  |   0.0 |  0.03
+Other   |            | 0.01657    |            |       |  0.20
+
+Nlocal:            494 ave         494 max         494 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:              0 ave           0 max           0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:              0 ave           0 max           0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+FullNghs:       158502 ave      158502 max      158502 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 158502
+Ave neighs/atom = 320.85425
+Neighbor list builds = 0
+Dangerous builds = 0
+Total wall time: 0:00:27

@@ -1,0 +1,12 @@
+# Run from this directory; for AIREBO use -var potential /path/to/CH.airebo
+include model.airebo
+thermo 100
+thermo_style custom step atoms pe ebond eangle edihed eimp evdwl ecoul fmax fnorm
+thermo_modify norm no flush yes
+run 0
+write_dump all custom airebo_initial.dump id type x y z fx fy fz modify sort id format float %.15g
+min_style cg
+min_modify dmax 0.05
+minimize 0.0 1.0e-6 5000 25000
+write_dump all custom airebo_relaxed.dump id type x y z fx fy fz modify sort id format float %.15g
+write_data airebo_relaxed.data nocoeff

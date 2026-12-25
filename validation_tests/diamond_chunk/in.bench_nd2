@@ -1,0 +1,8 @@
+# Fixed-coordinate force evaluation throughput (no time integration).
+include model.nd2
+thermo 1000
+thermo_style custom step pe
+run 100
+run 1000
+run 1000
+run 1000
