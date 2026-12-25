@@ -74,6 +74,71 @@ The original [bending.parms](https://github.com/mooreth/nanoengineer/blob/874e4c
 
 The complete upstream parameter files linked above are the reference authority. ND1 also generates approximate parameters for missing combinations and supports overrides; broad element coverage is not proof of validated accuracy for every material. ND2 should retain provenance and parameter quality flags, explicitly report missing or guessed values, and qualify each material before production use.
 
+## Unit conversion specification (ND1 → ND2)
+
+**ND2 standard: LAMMPS `units metal`.** Use eV for energies, Å for distances, ps for time, eV/Å for forces, g/mol for masses, elementary charge units for charge, K for temperature and bar for pressure. All generated LAMMPS inputs, coefficient files and energy/force tables must be consistent with this system. Preserve original ND1 values and unit metadata separately for provenance and reproducibility.
+
+### Original ND1 and converted ND2 units
+
+| Interaction | Quantity | Original ND1 units | ND2 (`metal`) units |
+|---|---|---|---|
+| Bond stretching | Stiffness Kₛ | N/m | eV/Å² |
+| Bond stretching | Equilibrium length R₀ | Å in parameter file; pm internally | Å |
+| Bond stretching | Dissociation energy Dₑ | aJ | eV |
+| Bond stretching | Morse coefficient β | pm⁻¹ internally | Å⁻¹ |
+| Angle bending | Equilibrium angle θ₀ | radians | radians internally; degrees in LAMMPS angle coefficients |
+| Angle bending | Angular stiffness Kθ | aJ/rad² in parameter file; yJ/rad² internally | eV/rad² |
+| Torsion | Cosine amplitude A | aJ (see note below) | eV |
+| Out-of-plane | Distance-based stiffness A | aJ/pm² | eV/Å² |
+| Van der Waals | Atomic radius | Å | Å |
+| Van der Waals | Pair radius and cutoff distances | pm | Å |
+| Van der Waals | Energy parameter | zJ | eV |
+| Electrostatic | Charge | elementary charge (e) | elementary charge (e) |
+| Electrostatic | Coulomb coefficient for E = k/r | aJ·pm | eV·Å |
+| All potentials | Calculated energy | aJ | eV |
+| All forces | Calculated force | pN | eV/Å |
+| Atomic mass | Mass | yg (10⁻²⁴ g) | g/mol |
+| Time | Physical time | seconds | ps |
+
+**Conversion factors** (multiply the ND1 value by the indicated factor):
+
+| ND1 unit | ND2 unit | Factor |
+|---|---:|---:|
+| Å | Å | 1 |
+| pm (10⁻¹² m) | Å | 0.01 |
+| aJ (10⁻¹⁸ J) | eV | 6.24150907446 |
+| zJ (10⁻²¹ J) | eV | 0.00624150907446 |
+| yJ (10⁻²⁴ J) | eV | 0.00000624150907446 |
+| pN (10⁻¹² N) | eV/Å | 0.000624150907446 |
+| N/m | eV/Å² | 0.0624150907446 |
+| aJ/pm² | eV/Å² | 62415.0907446 |
+| aJ/rad² | eV/rad² | 6.24150907446 |
+| yJ/rad² | eV/rad² | 0.00000624150907446 |
+| pm⁻¹ | Å⁻¹ | 100 |
+| aJ·pm | eV·Å | 0.0624150907446 |
+| radians | degrees | 180/π |
+| yg | g/mol | 0.602214076 |
+| s | ps | 10¹² |
+| e | e | 1 |
+
+### Conversion example: C–C single bond
+
+| Parameter | ND1 | ND2 |
+|---|---:|---:|
+| Equilibrium length R₀ | 1.5488 Å | 1.5488 Å |
+| Bond stiffness Kₛ | 437.82 N/m | 27.326575 eV/Å² |
+| Dissociation energy Dₑ | 0.7578 aJ | 4.729816 eV |
+
+### Equation conventions and validation
+
+- For LAMMPS bond and pair tables, tabulate energy in eV and force in eV/Å, with force defined as F = −dE/dr. Convert the ND1 energy and force consistently, not as independent fits.
+- For ND1's harmonic angular potential E = ½ Kθ(θ − θ₀)², LAMMPS `angle_style harmonic` uses E = K(θ − θ₀)². Thus the LAMMPS coefficient is K = ½ × Kθ × 6.24150907446 when Kθ is supplied in aJ/rad². Convert θ₀ from radians to degrees for `angle_coeff`. Example: the C–C–C sp³ angle becomes K = 3.536758 eV/rad², θ₀ = 112.930791°.
+- The ND1 torsion source comments label A as aJ/rad², but the equation A(1 − cos(2θ)) uses it as an energy amplitude. Follow the implemented equation (A in aJ) and verify its energy and gradient numerically.
+- ND1 computes total potential in aJ and forces in pN, but internal parameter storage mixes prefixes; never assume every distance or energy parameter has the same unit. Verify input parsing, switching, interpolation, minimization extensions and pair exclusions against the original code.
+- Qualification: compare analytical/finite-difference forces, equilibrium locations, stiffnesses, and energy curves before benchmarking full assemblies. Missing, guessed and overridden parameters must be reported.
+
+References: [ND1 newtables.h](https://github.com/mooreth/nanoengineer/blob/874e4c9f8a9190f093625b267f9767e19f82e6c4/sim/src/newtables.h), [ND1 newtables.c](https://github.com/mooreth/nanoengineer/blob/874e4c9f8a9190f093625b267f9767e19f82e6c4/sim/src/newtables.c), [ND1 potential.c](https://github.com/mooreth/nanoengineer/blob/874e4c9f8a9190f093625b267f9767e19f82e6c4/sim/src/potential.c), [ND1 interpolate.c](https://github.com/mooreth/nanoengineer/blob/874e4c9f8a9190f093625b267f9767e19f82e6c4/sim/src/interpolate.c), [LAMMPS units](https://docs.lammps.org/units.html) and [LAMMPS harmonic angle style](https://docs.lammps.org/angle_harmonic.html).
+
 ## Development plan
 
 1. Extract original parameters and document their provenance, units and quality.
