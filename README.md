@@ -6,7 +6,7 @@ NanoDynamics-2 is an independent development project based on the original **Nan
 
 ND2 is intended for atomically precise mechanical components and assemblies, diamond and other covalent materials, and quasi-static simulations such as Minimizations Along Path Simulations (MAPS). Explicit bonding topology makes it a promising alternative to reactive C/H potentials such as AIREBO when chemical reactions are not required. Improved performance is a hypothesis to be benchmarked, not an established result.
 
-**Project status:** documentation and reference data sources only; the LAMMPS implementation and validation are planned, not yet complete.
+**Project status:** the base ND1 parameter database has been converted into LAMMPS metal units and qualified at the coefficient/analytical-energy level. LAMMPS implementation and molecule-level validation remain planned.
 
 ## Origins and source code
 
@@ -139,9 +139,23 @@ The complete upstream parameter files linked above are the reference authority. 
 
 References: [ND1 newtables.h](https://github.com/mooreth/nanoengineer/blob/874e4c9f8a9190f093625b267f9767e19f82e6c4/sim/src/newtables.h), [ND1 newtables.c](https://github.com/mooreth/nanoengineer/blob/874e4c9f8a9190f093625b267f9767e19f82e6c4/sim/src/newtables.c), [ND1 potential.c](https://github.com/mooreth/nanoengineer/blob/874e4c9f8a9190f093625b267f9767e19f82e6c4/sim/src/potential.c), [ND1 interpolate.c](https://github.com/mooreth/nanoengineer/blob/874e4c9f8a9190f093625b267f9767e19f82e6c4/sim/src/interpolate.c), [LAMMPS units](https://docs.lammps.org/units.html) and [LAMMPS harmonic angle style](https://docs.lammps.org/angle_harmonic.html).
 
+## Converted ND2 parameter database
+
+The base ND1 conversion is complete. The [parameter documentation](PARAMETERS.md) describes the machine-readable files, provenance, validation and remaining integration work.
+
+| Parameter file | Records | Contents |
+|---|---:|---|
+| [bonds.csv](bonds.csv) | 84 | Bond parameters in source and runtime precision, converted to metal units |
+| [angles.csv](angles.csv) | 1,720 | Center hybridization, bond orders, angular stiffness and LAMMPS harmonic coefficients |
+| [elements.csv](elements.csv) | 43 | 40 physical elements, one singlet and two abstract type categories |
+| [vdw_pairs.csv](vdw_pairs.csv) | 861 | 820 physical-element pairs and 41 singlet-containing pairs |
+| [constants.json](constants.json) | — | Torsion, out-of-plane, electrostatics, conversion constants and fallback dissociation energies |
+
+The original [stretch.parms](stretch.parms) and [bending.parms](bending.parms) and [static source metadata](static.json) are preserved. Run [convert_nd1.py](convert_nd1.py) to reproduce these files, and [validate_parameters.py](validate_parameters.py) for numerical validation. See [validation.txt](validation.txt) for the results. All 1,804 bonded entries match the original ND1 generators; the base database does not include unavailable system/user overlays, optional AMBER or PAM/DNA parameters, nor does it silently generate missing bonded coefficients. The [GPL license](LICENSE) applies to the derived dataset and conversion tools.
+
 ## Development plan
 
-1. Extract original parameters and document their provenance, units and quality.
+1. Extract original base parameters, convert units and document provenance and quality — completed. System/user overlays remain separate.
 2. Implement tabulated bond potentials in LAMMPS and validate energies and forces against ND1.
 3. Implement angle, nonbonded, torsion and out-of-plane interactions as applicable; preserve bonded-neighbor exclusions and cutoff behavior.
 4. Compare equilibrium geometry and deformation of diamond slabs against NE1 and AIREBO.
