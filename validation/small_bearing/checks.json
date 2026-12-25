@@ -1,0 +1,11 @@
+{
+  "frames": 2001,
+  "duration_ps": 2000,
+  "motor_final_deg": 720.0,
+  "max_motor_xy_error_A": 7.022095460798985e-12,
+  "max_motor_z_error_A": 0.0,
+  "max_anchor_component_error_A": 0.0,
+  "undriven_shaft_final_deg": 719.9974089230427,
+  "max_abs_shaft_lag_deg": 0.0179617641630756,
+  "max_abs_outer_rotation_deg": 0.0610274378514425
+}

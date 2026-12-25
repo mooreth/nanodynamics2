@@ -1,0 +1,22 @@
+include model.nd2
+include jigs.in
+thermo 100
+thermo_style custom step pe fmax fnorm
+min_style cg
+min_modify dmax 0.05
+minimize 0 1e-6 5000 25000
+write_data minimized.data nocoeff
+unfix jig_motor
+reset_timestep 0
+timestep 0.001
+velocity all set 0 0 0 units box
+fix drive motor move rotate ${motor_x} ${motor_y} ${motor_z} 0 0 1 1000.0 units box
+fix integrate jig_mobile nve
+compute mobileT jig_mobile temp
+thermo 10000
+thermo_style custom step time pe ke etotal c_mobileT
+thermo_modify flush yes
+dump tr all custom 1000 bearing.lammpstrj id type x y z
+dump_modify tr sort id format float %.12g
+run 2000000
+write_data final.data nocoeff

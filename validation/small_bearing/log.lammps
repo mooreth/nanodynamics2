@@ -1,0 +1,495 @@
+LAMMPS (22 Jul 2025 - Update 4)
+  using 1 OpenMP thread(s) per MPI task
+include model.nd2
+units metal
+atom_style full
+boundary f f f
+read_data bearing_nd2.data
+Reading data file ...
+  orthogonal box = (-26.378 -24.027 -19.662) to (21.68 23.671 19.662)
+  1 by 1 by 1 MPI processor grid
+  reading atoms ...
+  206 atoms
+  scanning bonds ...
+  4 = max bonds/atom
+  scanning angles ...
+  6 = max angles/atom
+  scanning dihedrals ...
+  18 = max dihedrals/atom
+  scanning impropers ...
+  4 = max impropers/atom
+  orthogonal box = (-26.378 -24.027 -19.662) to (21.68 23.671 19.662)
+  1 by 1 by 1 MPI processor grid
+  reading bonds ...
+  278 bonds
+  reading angles ...
+  668 angles
+  reading dihedrals ...
+  1506 dihedrals
+  reading impropers ...
+  424 impropers
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    0        0        0       
+  special bond factors coul:  0        0        0       
+     4 = max # of 1-2 neighbors
+    10 = max # of 1-3 neighbors
+    32 = max # of 1-4 neighbors
+    27 = max # of special neighbors
+  special bonds CPU = 0.004 seconds
+  read_data CPU = 0.051 seconds
+bond_style table spline 24001
+bond_coeff 1 nd2_bond.table B1 # C-1-C
+Reading bond table potential file nd2_bond.table with DATE: 2026-12-25
+bond_coeff 4 nd2_bond.table B4 # C-1-S
+Reading bond table potential file nd2_bond.table with DATE: 2026-12-25
+WARNING: 1 of 24001 force values in table are inconsistent with -dE/dr.
+WARNING:  Should only be flagged at inflection points (src/src/MOLECULE/bond_table.cpp:378)
+bond_coeff 2 nd2_bond.table B2 # H-1-C
+Reading bond table potential file nd2_bond.table with DATE: 2026-12-25
+WARNING: 1 of 24001 force values in table are inconsistent with -dE/dr.
+WARNING:  Should only be flagged at inflection points (src/src/MOLECULE/bond_table.cpp:378)
+bond_coeff 3 nd2_bond.table B3 # C-1-O
+Reading bond table potential file nd2_bond.table with DATE: 2026-12-25
+WARNING: 1 of 24001 force values in table are inconsistent with -dE/dr.
+WARNING:  Should only be flagged at inflection points (src/src/MOLECULE/bond_table.cpp:378)
+bond_coeff 5 nd2_bond.table B5 # C-1-Si
+Reading bond table potential file nd2_bond.table with DATE: 2026-12-25
+WARNING: 1 of 24001 force values in table are inconsistent with -dE/dr.
+WARNING:  Should only be flagged at inflection points (src/src/MOLECULE/bond_table.cpp:378)
+bond_coeff 7 nd2_bond.table B7 # Si-1-Si
+Reading bond table potential file nd2_bond.table with DATE: 2026-12-25
+WARNING: 1 of 24001 force values in table are inconsistent with -dE/dr.
+WARNING:  Should only be flagged at inflection points (src/src/MOLECULE/bond_table.cpp:378)
+bond_coeff 6 nd2_bond.table B6 # H-1-Si
+Reading bond table potential file nd2_bond.table with DATE: 2026-12-25
+WARNING: 1 of 24001 force values in table are inconsistent with -dE/dr.
+WARNING:  Should only be flagged at inflection points (src/src/MOLECULE/bond_table.cpp:378)
+angle_style harmonic
+angle_coeff 1 3.53675751713653 112.930790568472 # C-1-C.sp3-1-C
+angle_coeff 2 2.50406765507417 111.160514475025 # H-1-C.sp3-1-C
+angle_coeff 7 3.53726517401264 99.8202271868907 # C-1-S.sp3-1-C
+angle_coeff 3 4.30314242916989 107.841621576518 # C-1-C.sp3-1-O
+angle_coeff 4 3.4555929608383 109.306775275786 # C-1-C.sp3-1-S
+angle_coeff 14 3.2770361921406 107.74242277503 # S-1-C.sp3-1-S
+angle_coeff 6 3.73801382946645 112.873078970569 # C-1-O.sp3-1-C
+angle_coeff 10 1.6908132678054 112.430575472093 # C-1-Si.sp3-1-Si
+angle_coeff 8 2.41427569291027 111.955796573468 # C-1-Si.sp3-1-C
+angle_coeff 9 1.96362283092689 110.683138570709 # H-1-Si.sp3-1-C
+angle_coeff 5 2.20802803363377 114.700090169949 # C-1-C.sp3-1-Si
+angle_coeff 15 1.77375902664363 116.096163367723 # Si-1-C.sp3-1-Si
+angle_coeff 11 1.65827419995628 111.438761074883 # H-1-C.sp3-1-Si
+angle_coeff 12 1.47052850877177 110.482527775009 # H-1-Si.sp3-1-Si
+angle_coeff 13 5.56896088244912 107.422265876633 # O-1-C.sp3-1-O
+dihedral_style zero
+dihedral_coeff *
+improper_style zero
+improper_coeff *
+special_bonds lj/coul 0 0 1
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    0        0        1       
+  special bond factors coul:  0        0        1       
+     4 = max # of 1-2 neighbors
+    10 = max # of 1-3 neighbors
+    27 = max # of special neighbors
+  special bonds CPU = 0.001 seconds
+pair_style table spline 24001
+pair_coeff 1 1 nd2_pair.table P1_1 6.596 # C~C
+Reading pair table potential file nd2_pair.table with DATE: 2026-12-25
+WARNING: 2 of 24001 force values in table P1_1 are inconsistent with -dE/dr.
+WARNING:  Should only be flagged at inflection points (src/src/pair_table.cpp:469)
+pair_coeff 1 2 nd2_pair.table P1_2 5.848 # H~C
+Reading pair table potential file nd2_pair.table with DATE: 2026-12-25
+WARNING: 2 of 24001 force values in table P1_2 are inconsistent with -dE/dr.
+WARNING:  Should only be flagged at inflection points (src/src/pair_table.cpp:469)
+pair_coeff 1 3 nd2_pair.table P1_3 6.256 # C~O
+Reading pair table potential file nd2_pair.table with DATE: 2026-12-25
+WARNING: 2 of 24001 force values in table P1_3 are inconsistent with -dE/dr.
+WARNING:  Should only be flagged at inflection points (src/src/pair_table.cpp:469)
+pair_coeff 1 4 nd2_pair.table P1_4 6.868 # C~S
+Reading pair table potential file nd2_pair.table with DATE: 2026-12-25
+WARNING: 2 of 24001 force values in table P1_4 are inconsistent with -dE/dr.
+WARNING:  Should only be flagged at inflection points (src/src/pair_table.cpp:469)
+pair_coeff 1 5 nd2_pair.table P1_5 7.123 # C~Si
+Reading pair table potential file nd2_pair.table with DATE: 2026-12-25
+WARNING: 2 of 24001 force values in table P1_5 are inconsistent with -dE/dr.
+WARNING:  Should only be flagged at inflection points (src/src/pair_table.cpp:469)
+pair_coeff 2 2 nd2_pair.table P2_2 5.1 # H~H
+Reading pair table potential file nd2_pair.table with DATE: 2026-12-25
+WARNING: 2 of 24001 force values in table P2_2 are inconsistent with -dE/dr.
+WARNING:  Should only be flagged at inflection points (src/src/pair_table.cpp:469)
+pair_coeff 2 3 nd2_pair.table P2_3 5.508 # H~O
+Reading pair table potential file nd2_pair.table with DATE: 2026-12-25
+WARNING: 2 of 24001 force values in table P2_3 are inconsistent with -dE/dr.
+WARNING:  Should only be flagged at inflection points (src/src/pair_table.cpp:469)
+pair_coeff 2 4 nd2_pair.table P2_4 6.12 # H~S
+Reading pair table potential file nd2_pair.table with DATE: 2026-12-25
+WARNING: 2 of 24001 force values in table P2_4 are inconsistent with -dE/dr.
+WARNING:  Should only be flagged at inflection points (src/src/pair_table.cpp:469)
+pair_coeff 2 5 nd2_pair.table P2_5 6.375 # H~Si
+Reading pair table potential file nd2_pair.table with DATE: 2026-12-25
+WARNING: 2 of 24001 force values in table P2_5 are inconsistent with -dE/dr.
+WARNING:  Should only be flagged at inflection points (src/src/pair_table.cpp:469)
+pair_coeff 3 3 nd2_pair.table P3_3 5.916 # O~O
+Reading pair table potential file nd2_pair.table with DATE: 2026-12-25
+WARNING: 2 of 24001 force values in table P3_3 are inconsistent with -dE/dr.
+WARNING:  Should only be flagged at inflection points (src/src/pair_table.cpp:469)
+pair_coeff 3 4 nd2_pair.table P3_4 6.528 # O~S
+Reading pair table potential file nd2_pair.table with DATE: 2026-12-25
+WARNING: 2 of 24001 force values in table P3_4 are inconsistent with -dE/dr.
+WARNING:  Should only be flagged at inflection points (src/src/pair_table.cpp:469)
+pair_coeff 3 5 nd2_pair.table P3_5 6.783 # O~Si
+Reading pair table potential file nd2_pair.table with DATE: 2026-12-25
+WARNING: 2 of 24001 force values in table P3_5 are inconsistent with -dE/dr.
+WARNING:  Should only be flagged at inflection points (src/src/pair_table.cpp:469)
+pair_coeff 4 4 nd2_pair.table P4_4 7.14 # S~S
+Reading pair table potential file nd2_pair.table with DATE: 2026-12-25
+WARNING: 2 of 24001 force values in table P4_4 are inconsistent with -dE/dr.
+WARNING:  Should only be flagged at inflection points (src/src/pair_table.cpp:469)
+pair_coeff 4 5 nd2_pair.table P4_5 7.395 # Si~S
+Reading pair table potential file nd2_pair.table with DATE: 2026-12-25
+WARNING: 2 of 24001 force values in table P4_5 are inconsistent with -dE/dr.
+WARNING:  Should only be flagged at inflection points (src/src/pair_table.cpp:469)
+pair_coeff 5 5 nd2_pair.table P5_5 7.65 # Si~Si
+Reading pair table potential file nd2_pair.table with DATE: 2026-12-25
+WARNING: 2 of 24001 force values in table P5_5 are inconsistent with -dE/dr.
+WARNING:  Should only be flagged at inflection points (src/src/pair_table.cpp:469)
+neighbor 1.0 bin
+neigh_modify every 1 delay 0 check yes
+include jigs.in
+# Source SHA256 454e9afc326bb37ecdef917d11d0788ed64a70f5725e7c4e9f4221925c538afc
+# SAMSON jig groups | units metal | minimize
+# Include after read_data, once, with fresh group names.
+
+# anchor | anchor | 6 atoms | centroid (A) (-2.2058333333333335, 0.43749999999999983, -0.006666666666666636)
+group anchor id 94 95 118 119 148 149
+6 atoms in group anchor
+fix jig_anchor anchor setforce 0.0 0.0 0.0
+
+# motor | rotate | 12 atoms | centroid (A) (-2.350166666666667, -0.17866666666666667, 8.333333333332416e-05)
+group motor id 37 38 39 40 41 42 49 50 51 52 53 54
+12 atoms in group motor
+variable motor_x equal -2.35016666666667
+variable motor_y equal -0.178666666666667
+variable motor_z equal 8.33333333333242e-05
+variable motor_ax equal 0
+variable motor_ay equal 0
+variable motor_az equal 1
+# Example only: displace_atoms motor rotate ${motor_x} ${motor_y} ${motor_z} ${motor_ax} ${motor_ay} ${motor_az} 1.0 units box
+fix jig_motor motor setforce 0.0 0.0 0.0
+
+group jig_mobile subtract all anchor motor
+188 atoms in group jig_mobile
+thermo 100
+thermo_style custom step pe fmax fnorm
+min_style cg
+min_modify dmax 0.05
+minimize 0 1e-6 5000 25000
+Generated 0 of 10 mixed pair_coeff terms from geometric mixing rule
+Neighbor list info ...
+  update: every = 1 steps, delay = 0 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 8.65
+  ghost atom cutoff = 8.65
+  binsize = 4.325, bins = 12 12 10
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair table, perpetual
+      attributes: half, newton on
+      pair build: half/bin/newton
+      stencil: half/bin/3d
+      bin: standard
+Per MPI rank memory allocation (min/avg/max) = 17.67 | 17.67 | 17.67 Mbytes
+   Step         PotEng          Fmax          Fnorm     
+         0   56.778673      0.065691655    0.39697317   
+       100   56.776345      4.7125525e-05  0.00017071946
+       181   56.776345      1.4360207e-07  9.7723369e-07
+Loop time of 0.132443 on 1 procs for 181 steps with 206 atoms
+
+99.9% CPU use with 1 MPI tasks x 1 OpenMP threads
+
+Minimization stats:
+  Stopping criterion = force tolerance
+  Energy initial, next-to-last, final = 
+        56.77867292634   56.7763447575104   56.7763447575104
+  Force two-norm initial, final = 0.39697317 9.7723369e-07
+  Force max component initial, final = 0.065691655 1.4360207e-07
+  Final line search alpha, max atom move = 1 1.4360207e-07
+  Iterations, force evaluations = 181 362
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.10397    | 0.10397    | 0.10397    |   0.0 | 78.50
+Bond    | 0.026227   | 0.026227   | 0.026227   |   0.0 | 19.80
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.00011359 | 0.00011359 | 0.00011359 |   0.0 |  0.09
+Output  | 0.00032227 | 0.00032227 | 0.00032227 |   0.0 |  0.24
+Modify  | 0.00027852 | 0.00027852 | 0.00027852 |   0.0 |  0.21
+Other   |            | 0.00153    |            |       |  1.16
+
+Nlocal:            206 ave         206 max         206 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:              0 ave           0 max           0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:           7355 ave        7355 max        7355 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 7355
+Ave neighs/atom = 35.703883
+Ave special neighs/atom = 9.184466
+Neighbor list builds = 0
+Dangerous builds = 0
+write_data minimized.data nocoeff
+System init for write_data ...
+Generated 0 of 10 mixed pair_coeff terms from geometric mixing rule
+unfix jig_motor
+reset_timestep 0
+timestep 0.001
+velocity all set 0 0 0 units box
+fix drive motor move rotate ${motor_x} ${motor_y} ${motor_z} 0 0 1 1000.0 units box
+fix drive motor move rotate -2.35016666666667 ${motor_y} ${motor_z} 0 0 1 1000.0 units box
+fix drive motor move rotate -2.35016666666667 -0.178666666666667 ${motor_z} 0 0 1 1000.0 units box
+fix drive motor move rotate -2.35016666666667 -0.178666666666667 8.33333333333242e-05 0 0 1 1000.0 units box
+fix integrate jig_mobile nve
+compute mobileT jig_mobile temp
+thermo 10000
+thermo_style custom step time pe ke etotal c_mobileT
+thermo_modify flush yes
+dump tr all custom 1000 bearing.lammpstrj id type x y z
+dump_modify tr sort id format float %.12g
+run 2000000
+Generated 0 of 10 mixed pair_coeff terms from geometric mixing rule
+Per MPI rank memory allocation (min/avg/max) = 16.92 | 16.92 | 16.92 Mbytes
+   Step          Time          PotEng         KinEng         TotEng       c_mobileT   
+         0   0              56.776345      0              56.776345      0            
+     10000   10             56.777526      8.2239748e-06  56.777534      0.00031174757
+     20000   20             56.780073      3.958866e-05   56.780112      0.0016093292 
+     30000   30             56.782152      4.0546566e-05  56.782193      0.0016489585 
+     40000   40             56.782604      9.6533268e-06  56.782614      0.00037088098
+     50000   50             56.781728      2.5320618e-06  56.78173       7.6268662e-05
+     60000   60             56.780131      1.8709544e-05  56.78015       0.00074554379
+     70000   70             56.778168      4.6396405e-05  56.778214      0.0018909709 
+     80000   80             56.776989      2.5609141e-05  56.777015      0.0010309855 
+     90000   90             56.77775       5.2051451e-06  56.777755      0.00018685621
+    100000   100            56.780617      4.74339e-06    56.780622      0.00016775304
+    110000   110            56.784003      1.8704707e-05  56.784022      0.00074534366
+    120000   120            56.786038      4.5951561e-05  56.786084      0.0018725674 
+    130000   130            56.785976      8.092615e-06   56.785984      0.00030631311
+    140000   140            56.783945      2.8796185e-06  56.783947      9.0647354e-05
+    150000   150            56.781082      2.3777399e-05  56.781106      0.00095520492
+    160000   160            56.778745      4.6481835e-05  56.778791      0.0018945053 
+    170000   170            56.778472      2.73423e-05    56.778499      0.0011026877 
+    180000   180            56.780467      8.5056993e-06  56.780476      0.00032340273
+    190000   190            56.783225      4.1454201e-06  56.783229      0.00014301456
+    200000   200            56.785009      2.4730456e-05  56.785033      0.00099463365
+    210000   210            56.785111      4.8541319e-05  56.78516       0.0019797077 
+    220000   220            56.784155      1.2383661e-05  56.784168      0.00048383704
+    230000   230            56.782503      5.1055707e-06  56.782508      0.00018273674
+    240000   240            56.780773      8.7353303e-06  56.780782      0.00033290274
+    250000   250            56.780219      3.1584794e-05  56.780251      0.001278203  
+    260000   260            56.781838      4.6057585e-05  56.781884      0.0018769537 
+    270000   270            56.785247      1.3070156e-05  56.78526       0.0005122379 
+    280000   280            56.788456      3.4202985e-06  56.78846       0.00011301571
+    290000   290            56.789967      1.7537723e-05  56.789984      0.00069706463
+    300000   300            56.789228      4.276455e-05   56.789271      0.0017407183 
+    310000   310            56.786792      1.1466483e-05  56.786803      0.00044589266
+    320000   320            56.783905      9.1469321e-06  56.783915      0.00034993103
+    330000   330            56.782116      1.2511339e-05  56.782128      0.00048911919
+    340000   340            56.782711      3.5839452e-05  56.782747      0.0014542215 
+    350000   350            56.785233      3.471966e-05   56.785268      0.0014078949 
+    360000   360            56.787876      9.5593564e-06  56.787886      0.00036699335
+    370000   370            56.789079      8.4698813e-06  56.789087      0.00032192091
+    380000   380            56.788686      2.1720344e-05  56.788708      0.00087010295
+    390000   390            56.787354      4.1538e-05     56.787395      0.0016899749 
+    400000   400            56.785463      2.2887566e-05  56.785486      0.00091839185
+    410000   410            56.7839        5.7122227e-06  56.783906      0.00020783441
+    420000   420            56.783992      4.6055214e-06  56.783997      0.00016204931
+    430000   430            56.786342      2.3799641e-05  56.786366      0.00095612511
+    440000   440            56.789839      4.0910345e-05  56.78988       0.0016640083 
+    450000   450            56.792435      1.5506963e-05  56.792451      0.00061305049
+    460000   460            56.792951      6.4326589e-06  56.792957      0.00023763942
+    470000   470            56.791292      1.7104923e-05  56.791309      0.00067915937
+    480000   480            56.788353      4.1128733e-05  56.788394      0.0016730432 
+    490000   490            56.785553      1.6867572e-05  56.78557       0.00066933995
+    500000   500            56.784387      7.436724e-06   56.784395      0.00027917838
+    510000   510            56.785664      1.3867708e-05  56.785678      0.00054523324
+    520000   520            56.788226      3.2569947e-05  56.788258      0.0013189595 
+    530000   530            56.790212      3.6492215e-05  56.790249      0.0014812269 
+    540000   540            56.790496      1.0805831e-05  56.790507      0.00041856097
+    550000   550            56.789434      1.9210599e-06  56.789436      5.0991033e-05
+    560000   560            56.787672      1.8209002e-05  56.78769       0.00072483598
+    570000   570            56.785585      4.2790841e-05  56.785628      0.0017418059 
+    580000   580            56.784293      3.0011127e-05  56.784323      0.0012130991 
+    590000   590            56.784908      1.3183221e-05  56.784921      0.00051691547
+    600000   600            56.787531      8.4124145e-06  56.787539      0.00031954347
+    610000   610            56.790559      1.8710531e-05  56.790578      0.00074558462
+    620000   620            56.79217       3.6305171e-05  56.792206      0.0014734887 
+    630000   630            56.791667      1.0592306e-05  56.791677      0.00040972729
+    640000   640            56.789265      9.6763076e-06  56.789275      0.00037183171
+    650000   650            56.786078      3.4591039e-05  56.786113      0.0014025737 
+    660000   660            56.783452      3.9603288e-05  56.783491      0.0016099344 
+    670000   670            56.782833      1.6928069e-05  56.78285       0.00067184279
+    680000   680            56.784384      4.7456101e-06  56.784389      0.00016784489
+    690000   690            56.786622      4.7042376e-06  56.786627      0.00016613328
+    700000   700            56.787835      3.5212554e-05  56.78787       0.0014282863 
+    710000   710            56.787404      4.1215327e-05  56.787445      0.0016766257 
+    720000   720            56.785963      1.0121474e-05  56.785974      0.00039024859
+    730000   730            56.783891      7.4529658e-06  56.783898      0.00027985032
+    740000   740            56.781745      1.4368978e-05  56.781759      0.00056597116
+    750000   750            56.780739      3.4231558e-05  56.780773      0.0013877017 
+    760000   760            56.781841      3.3338357e-05  56.781875      0.0013507493 
+    770000   770            56.784654      1.2846937e-05  56.784667      0.00050300315
+    780000   780            56.787275      9.6303287e-06  56.787285      0.00036992953
+    790000   790            56.788229      3.0399698e-05  56.788259      0.0012291746 
+    800000   800            56.787039      3.0153123e-05  56.787069      0.0012189736 
+    810000   810            56.784205      7.7874816e-06  56.784213      0.0002936895 
+    820000   820            56.780945      5.7821192e-06  56.780951      0.00021072608
+    830000   830            56.778724      1.7446813e-05  56.778741      0.00069330364
+    840000   840            56.778821      4.5542018e-05  56.778866      0.0018556243 
+    850000   850            56.780832      2.8645013e-05  56.78086       0.0011565819 
+    860000   860            56.782989      4.9131428e-06  56.782994      0.00017477585
+    870000   870            56.783779      8.5265598e-06  56.783788      0.00032426574
+    880000   880            56.783047      2.741942e-05   56.783074      0.0011058782 
+    890000   890            56.781437      4.115401e-05   56.781478      0.0016740889 
+    900000   900            56.779268      1.9372963e-05  56.779287      0.00077298994
+    910000   910            56.777395      6.6785491e-06  56.777402      0.00024781209
+    920000   920            56.777144      9.3706996e-06  56.777153      0.00035918847
+    930000   930            56.779152      2.7988868e-05  56.77918       0.0011294367 
+    940000   940            56.782372      4.1211502e-05  56.782413      0.0016764675 
+    950000   950            56.784789      1.5337974e-05  56.784804      0.00060605929
+    960000   960            56.78523       3.6035476e-06  56.785233      0.00012059687
+    970000   970            56.783537      2.2836814e-05  56.78356       0.0009162922 
+    980000   980            56.780553      4.0345273e-05  56.780593      0.0016406308 
+    990000   990            56.77765       1.2474189e-05  56.777663      0.00048758224
+   1000000   1000           56.776351      5.6325668e-06  56.776357      0.00020453898
+   1010000   1010           56.777525      1.0335104e-05  56.777535      0.00039908665
+   1020000   1020           56.780074      2.916168e-05   56.780103      0.0011779568 
+   1030000   1030           56.782153      3.8132772e-05  56.782191      0.001549098  
+   1040000   1040           56.782604      1.3104129e-05  56.782617      0.00051364337
+   1050000   1050           56.781727      6.4975401e-06  56.781734      0.00024032361
+   1060000   1060           56.780127      2.3071072e-05  56.78015       0.00092598362
+   1070000   1070           56.778169      3.7857405e-05  56.778207      0.0015377058 
+   1080000   1080           56.776987      2.9483916e-05  56.777016      0.001191288  
+   1090000   1090           56.777751      1.053539e-05   56.777761      0.00040737264
+   1100000   1100           56.780613      6.8774398e-06  56.78062       0.00025604036
+   1110000   1110           56.784005      1.3985155e-05  56.784019      0.00055009213
+   1120000   1120           56.786038      4.3522675e-05  56.786081      0.0017720825 
+   1130000   1130           56.785976      1.5490017e-05  56.785991      0.00061234944
+   1140000   1140           56.783944      1.5845185e-05  56.78396       0.000627043  
+   1150000   1150           56.781082      1.8044899e-05  56.7811        0.00071804689
+   1160000   1160           56.77875       2.9604644e-05  56.778779      0.0011962826 
+   1170000   1170           56.778473      2.4388896e-05  56.778497      0.00098050304
+   1180000   1180           56.780468      1.032498e-05   56.780479      0.00039866779
+   1190000   1190           56.78323       6.9698948e-06  56.783237      0.00025986529
+   1200000   1200           56.785006      2.7496824e-05  56.785034      0.0011090804 
+   1210000   1210           56.785118      3.1910591e-05  56.78515       0.0012916815 
+   1220000   1220           56.784153      1.6724778e-05  56.78417       0.00066343248
+   1230000   1230           56.782505      9.0383314e-06  56.782514      0.00034543814
+   1240000   1240           56.780771      9.6204105e-06  56.780781      0.00036951921
+   1250000   1250           56.780221      2.9186842e-05  56.78025       0.0011789978 
+   1260000   1260           56.781838      4.2318722e-05  56.78188       0.001722274  
+   1270000   1270           56.785244      1.5947143e-05  56.78526       0.00063126111
+   1280000   1280           56.788458      9.2548345e-06  56.788467      0.00035439504
+   1290000   1290           56.789965      1.3389847e-05  56.789979      0.00052546373
+   1300000   1300           56.789228      3.5225758e-05  56.789264      0.0014288325 
+   1310000   1310           56.786789      1.8148668e-05  56.786807      0.0007223399 
+   1320000   1320           56.783907      1.2249858e-05  56.783919      0.00047830152
+   1330000   1330           56.782118      1.8119237e-05  56.782136      0.00072112231
+   1340000   1340           56.782709      3.8233999e-05  56.782747      0.0015532858 
+   1350000   1350           56.785235      2.5705947e-05  56.785261      0.0010349905 
+   1360000   1360           56.787874      1.2691741e-05  56.787887      0.00049658254
+   1370000   1370           56.78908       9.5968045e-06  56.78909       0.00036854261
+   1380000   1380           56.788683      2.3534628e-05  56.788706      0.0009451613 
+   1390000   1390           56.787351      4.6260177e-05  56.787397      0.0018853351 
+   1400000   1400           56.785461      2.3863753e-05  56.785485      0.00095877744
+   1410000   1410           56.783902      7.2284104e-06  56.78391       0.00027056029
+   1420000   1420           56.783988      9.7738966e-06  56.783998      0.00037586905
+   1430000   1430           56.786341      1.6482963e-05  56.786357      0.00065342838
+   1440000   1440           56.78984       3.6209788e-05  56.789877      0.0014695426 
+   1450000   1450           56.792428      3.068876e-05   56.792459      0.0012411334 
+   1460000   1460           56.792951      1.5953645e-05  56.792967      0.00063153007
+   1470000   1470           56.791293      1.7722792e-05  56.791311      0.00070472109
+   1480000   1480           56.788356      2.7835351e-05  56.788384      0.0011230856 
+   1490000   1490           56.785547      1.7259216e-05  56.785564      0.00068554259
+   1500000   1500           56.784388      1.6562907e-05  56.784404      0.00065673575
+   1510000   1510           56.785663      2.3330047e-05  56.785686      0.00093669764
+   1520000   1520           56.788221      3.8088003e-05  56.788259      0.0015472459 
+   1530000   1530           56.790214      3.179114e-05   56.790246      0.0012867397 
+   1540000   1540           56.790498      8.9508389e-06  56.790507      0.0003418185 
+   1550000   1550           56.789434      8.5294311e-06  56.789442      0.00032438453
+   1560000   1560           56.78767       1.6848094e-05  56.787687      0.00066853414
+   1570000   1570           56.785585      3.3338027e-05  56.785618      0.0013507356 
+   1580000   1580           56.784293      3.3216285e-05  56.784326      0.001345699  
+   1590000   1590           56.784905      2.3470255e-05  56.784928      0.00094249814
+   1600000   1600           56.787534      9.1189024e-06  56.787543      0.00034877142
+   1610000   1610           56.790554      2.1303181e-05  56.790575      0.0008528446 
+   1620000   1620           56.792173      2.6375359e-05  56.792199      0.0010626846 
+   1630000   1630           56.791666      1.6144493e-05  56.791682      0.00063942562
+   1640000   1640           56.789263      1.3774739e-05  56.789277      0.00054138704
+   1650000   1650           56.786077      2.8119477e-05  56.786105      0.0011348401 
+   1660000   1660           56.783453      3.8193444e-05  56.783491      0.001551608  
+   1670000   1670           56.782828      2.6941414e-05  56.782855      0.0010861027 
+   1680000   1680           56.784386      4.0396406e-06  56.78439       0.00013863838
+   1690000   1690           56.786618      8.0643113e-06  56.786626      0.00030514216
+   1700000   1700           56.787836      2.7301862e-05  56.787863      0.0011010147 
+   1710000   1710           56.787403      3.8659306e-05  56.787442      0.0015708811 
+   1720000   1720           56.785963      1.6298975e-05  56.78598       0.00064581668
+   1730000   1730           56.78389       7.0784297e-06  56.783897      0.00026435547
+   1740000   1740           56.781744      1.2675313e-05  56.781757      0.00049590291
+   1750000   1750           56.780741      3.6899605e-05  56.780778      0.0014980809 
+   1760000   1760           56.781842      3.5171061e-05  56.781878      0.0014265697 
+   1770000   1770           56.784658      1.093399e-05   56.784669      0.00042386301
+   1780000   1780           56.78727       1.10248e-05    56.787281      0.0004276199 
+   1790000   1790           56.788233      1.9294362e-05  56.788252      0.00076973818
+   1800000   1800           56.787037      3.917265e-05   56.787076      0.0015921185 
+   1810000   1810           56.784207      1.1999444e-05  56.784219      0.00046794168
+   1820000   1820           56.780944      4.3755519e-06  56.780949      0.00015253529
+   1830000   1830           56.778724      1.4288375e-05  56.778739      0.00056263658
+   1840000   1840           56.778826      3.4239322e-05  56.778861      0.0013880229 
+   1850000   1850           56.780828      3.3399393e-05  56.780862      0.0013532744 
+   1860000   1860           56.782991      1.2082992e-05  56.783003      0.00047139813
+   1870000   1870           56.783779      6.7925952e-06  56.783786      0.00025253027
+   1880000   1880           56.783048      2.0790581e-05  56.783069      0.0008316379 
+   1890000   1890           56.781436      4.1512986e-05  56.781478      0.00168894   
+   1900000   1900           56.779267      2.1901198e-05  56.779289      0.00087758501
+   1910000   1910           56.777402      6.9212594e-06  56.777409      0.00025785321
+   1920000   1920           56.777141      1.2765539e-05  56.777154      0.00049963564
+   1930000   1930           56.779152      2.0271082e-05  56.779172      0.00081014584
+   1940000   1940           56.782372      3.9562527e-05  56.782411      0.0016082481 
+   1950000   1950           56.78479       1.7507055e-05  56.784808      0.00069579588
+   1960000   1960           56.785227      1.0221007e-05  56.785237      0.00039436636
+   1970000   1970           56.783536      2.7184855e-05  56.783564      0.0010961741 
+   1980000   1980           56.780553      3.8159072e-05  56.780591      0.001550186  
+   1990000   1990           56.777649      1.5228939e-05  56.777664      0.00060154842
+   2000000   2000           56.776348      9.9628261e-06  56.776358      0.00038368521
+Loop time of 367.321 on 1 procs for 2000000 steps with 206 atoms
+
+Performance: 470.434 ns/day, 0.051 hours/ns, 5444.833 timesteps/s, 1.122 Matom-step/s
+99.7% CPU use with 1 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 263.89     | 263.89     | 263.89     |   0.0 | 71.84
+Bond    | 91.376     | 91.376     | 91.376     |   0.0 | 24.88
+Neigh   | 0.042623   | 0.042623   | 0.042623   |   0.0 |  0.01
+Comm    | 0.43069    | 0.43069    | 0.43069    |   0.0 |  0.12
+Output  | 0.85178    | 0.85178    | 0.85178    |   0.0 |  0.23
+Modify  | 7.6766     | 7.6766     | 7.6766     |   0.0 |  2.09
+Other   |            | 3.049      |            |       |  0.83
+
+Nlocal:            206 ave         206 max         206 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:              0 ave           0 max           0 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:           7361 ave        7361 max        7361 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 7361
+Ave neighs/atom = 35.73301
+Ave special neighs/atom = 9.184466
+Neighbor list builds = 89
+Dangerous builds = 0
+write_data final.data nocoeff
+System init for write_data ...
+Generated 0 of 10 mixed pair_coeff terms from geometric mixing rule
+Total wall time: 0:06:09

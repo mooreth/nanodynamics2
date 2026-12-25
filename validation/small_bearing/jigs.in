@@ -1,0 +1,20 @@
+# Source SHA256 454e9afc326bb37ecdef917d11d0788ed64a70f5725e7c4e9f4221925c538afc
+# SAMSON jig groups | units metal | minimize
+# Include after read_data, once, with fresh group names.
+
+# anchor | anchor | 6 atoms | centroid (A) (-2.2058333333333335, 0.43749999999999983, -0.006666666666666636)
+group anchor id 94 95 118 119 148 149
+fix jig_anchor anchor setforce 0.0 0.0 0.0
+
+# motor | rotate | 12 atoms | centroid (A) (-2.350166666666667, -0.17866666666666667, 8.333333333332416e-05)
+group motor id 37 38 39 40 41 42 49 50 51 52 53 54
+variable motor_x equal -2.35016666666667
+variable motor_y equal -0.178666666666667
+variable motor_z equal 8.33333333333242e-05
+variable motor_ax equal 0
+variable motor_ay equal 0
+variable motor_az equal 1
+# Example only: displace_atoms motor rotate ${motor_x} ${motor_y} ${motor_z} ${motor_ax} ${motor_ay} ${motor_az} 1.0 units box
+fix jig_motor motor setforce 0.0 0.0 0.0
+
+group jig_mobile subtract all anchor motor

@@ -1,0 +1,51 @@
+units metal
+atom_style full
+boundary f f f
+read_data bearing_nd2.data
+bond_style table spline 24001
+bond_coeff 1 nd2_bond.table B1 # C-1-C
+bond_coeff 4 nd2_bond.table B4 # C-1-S
+bond_coeff 2 nd2_bond.table B2 # H-1-C
+bond_coeff 3 nd2_bond.table B3 # C-1-O
+bond_coeff 5 nd2_bond.table B5 # C-1-Si
+bond_coeff 7 nd2_bond.table B7 # Si-1-Si
+bond_coeff 6 nd2_bond.table B6 # H-1-Si
+angle_style harmonic
+angle_coeff 1 3.53675751713653 112.930790568472 # C-1-C.sp3-1-C
+angle_coeff 2 2.50406765507417 111.160514475025 # H-1-C.sp3-1-C
+angle_coeff 7 3.53726517401264 99.8202271868907 # C-1-S.sp3-1-C
+angle_coeff 3 4.30314242916989 107.841621576518 # C-1-C.sp3-1-O
+angle_coeff 4 3.4555929608383 109.306775275786 # C-1-C.sp3-1-S
+angle_coeff 14 3.2770361921406 107.74242277503 # S-1-C.sp3-1-S
+angle_coeff 6 3.73801382946645 112.873078970569 # C-1-O.sp3-1-C
+angle_coeff 10 1.6908132678054 112.430575472093 # C-1-Si.sp3-1-Si
+angle_coeff 8 2.41427569291027 111.955796573468 # C-1-Si.sp3-1-C
+angle_coeff 9 1.96362283092689 110.683138570709 # H-1-Si.sp3-1-C
+angle_coeff 5 2.20802803363377 114.700090169949 # C-1-C.sp3-1-Si
+angle_coeff 15 1.77375902664363 116.096163367723 # Si-1-C.sp3-1-Si
+angle_coeff 11 1.65827419995628 111.438761074883 # H-1-C.sp3-1-Si
+angle_coeff 12 1.47052850877177 110.482527775009 # H-1-Si.sp3-1-Si
+angle_coeff 13 5.56896088244912 107.422265876633 # O-1-C.sp3-1-O
+dihedral_style zero
+dihedral_coeff *
+improper_style zero
+improper_coeff *
+special_bonds lj/coul 0 0 1
+pair_style table spline 24001
+pair_coeff 1 1 nd2_pair.table P1_1 6.596 # C~C
+pair_coeff 1 2 nd2_pair.table P1_2 5.848 # H~C
+pair_coeff 1 3 nd2_pair.table P1_3 6.256 # C~O
+pair_coeff 1 4 nd2_pair.table P1_4 6.868 # C~S
+pair_coeff 1 5 nd2_pair.table P1_5 7.123 # C~Si
+pair_coeff 2 2 nd2_pair.table P2_2 5.1 # H~H
+pair_coeff 2 3 nd2_pair.table P2_3 5.508 # H~O
+pair_coeff 2 4 nd2_pair.table P2_4 6.12 # H~S
+pair_coeff 2 5 nd2_pair.table P2_5 6.375 # H~Si
+pair_coeff 3 3 nd2_pair.table P3_3 5.916 # O~O
+pair_coeff 3 4 nd2_pair.table P3_4 6.528 # O~S
+pair_coeff 3 5 nd2_pair.table P3_5 6.783 # O~Si
+pair_coeff 4 4 nd2_pair.table P4_4 7.14 # S~S
+pair_coeff 4 5 nd2_pair.table P4_5 7.395 # Si~S
+pair_coeff 5 5 nd2_pair.table P5_5 7.65 # Si~Si
+neighbor 1.0 bin
+neigh_modify every 1 delay 0 check yes
