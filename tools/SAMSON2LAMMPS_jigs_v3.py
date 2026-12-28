@@ -4,7 +4,8 @@
    Default names: anchor (selected outer atoms) and motor (both driven rings).
 2. Export the same document as a SAMSON/chemfiles full-style LAMMPS file.
    Configure JIGS below. Run the script in SAMSON and choose the export.
-   If no dialog is available, paste the full path into the console.
+   On Windows, a file dialog opens; on Linux/macOS, paste the full path
+   into the console. If console input is unavailable, set DATA_FILE below.
    Cancel or submit a blank path to leave any previous jigs.in unchanged.
 3. After loading that model in LAMMPS, use: include jigs.in
    The default holds both groups fixed during minimization. It does not
@@ -234,24 +235,28 @@ $d.Dispose()
                                 stderr=subprocess.PIPE, check=True,
                                 creationflags=subprocess.CREATE_NO_WINDOW)
         return result.stdout.decode("utf-8-sig").strip()
-    import tkinter as tk
-    from tkinter import filedialog
-    root = tk.Tk()
-    root.withdraw()
+    return prompt_export_path()
+
+def prompt_export_path():
     try:
-        return filedialog.askopenfilename(parent=root, title="Select the LAMMPS export",
-            filetypes=[("LAMMPS files","*.lmp *.data *.lammps"),("All files","*")])
-    finally:
-        root.destroy()
+        return input("Paste the full LAMMPS file path (blank cancels): ")
+    except Exception as exc:
+        raise RuntimeError(
+            "Console input unavailable. Set DATA_FILE at the top of this "
+            "script to the full path of your LAMMPS export and run it again."
+        ) from exc
 
 def run_export(api, quantity):
     selection = DATA_FILE
     if selection is None:
-        try:
-            selection = choose_export()
-        except Exception as exc:
-            print("File picker unavailable:", exc)
-            selection = input("Paste the full LAMMPS file path (blank cancels): ")
+        if os.name == "nt":
+            try:
+                selection = choose_export()
+            except Exception as exc:
+                print("File picker unavailable:", exc)
+                selection = prompt_export_path()
+        else:
+            selection = prompt_export_path()
     if not selection:
         print("Cancelled. No files changed.")
         return
@@ -265,7 +270,7 @@ def run_export(api, quantity):
             print("Matching SAMSON groups against", path)
             return export_jigs(api, quantity, path, JIGS, MODE)
         print("File not found:", path)
-        selection = input("Paste the full LAMMPS file path (blank cancels): ")
+        selection = prompt_export_path()
 
 if "SAMSON" in globals():
     run_export(SAMSON, SBQuantity)
